@@ -796,7 +796,10 @@ fn convert_light_source(parent: SvgNode) -> Option<LightSource> {
             points_at_x: child.attribute(AId::PointsAtX).unwrap_or(0.0),
             points_at_y: child.attribute(AId::PointsAtY).unwrap_or(0.0),
             points_at_z: child.attribute(AId::PointsAtZ).unwrap_or(0.0),
-            specular_exponent: child.attribute(AId::SpecularExponent).unwrap_or(1.0),
+            specular_exponent: child
+                .attribute(AId::SpecularExponent)
+                .filter(|&v| v >= 0.0)
+                .unwrap_or(1.0),
             limiting_cone_angle: child.attribute(AId::LimitingConeAngle),
         })),
         _ => None,

@@ -8,6 +8,11 @@ This changelog also contains important changes in dependencies.
 
 ## [Unreleased]
 
+### Fixed
+
+- `FontdbResolver` reads each font file of a `fontdb::Source::File` face once and shares the data between
+  faces and trees, instead of every parsed tree keeping its own copy of the whole file.
+
 ## [0.51.0] 2026-12-07
 
 This release has an MSRV of 1.89.0 for `usvg` and `resvg` and the C API.
